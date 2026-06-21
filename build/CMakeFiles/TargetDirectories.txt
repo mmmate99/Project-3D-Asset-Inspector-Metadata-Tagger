@@ -1,0 +1,5 @@
+C:/Users/Mindegy/Desktop/AssetInspector/build/CMakeFiles/sqlite3_lib.dir
+C:/Users/Mindegy/Desktop/AssetInspector/build/CMakeFiles/AssetCore.dir
+C:/Users/Mindegy/Desktop/AssetInspector/build/CMakeFiles/AssetBridge.dir
+C:/Users/Mindegy/Desktop/AssetInspector/build/CMakeFiles/ALL_BUILD.dir
+C:/Users/Mindegy/Desktop/AssetInspector/build/CMakeFiles/ZERO_CHECK.dir

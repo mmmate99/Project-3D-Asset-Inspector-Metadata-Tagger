@@ -1,0 +1,9 @@
+C:\Users\Mindegy\Desktop\AssetInspector\src\Core\common\Utils.cpp;C:\Users\Mindegy\Desktop\AssetInspector\build\AssetCore.dir\Release\Utils.obj
+C:\Users\Mindegy\Desktop\AssetInspector\src\Core\common\SHA256.cpp;C:\Users\Mindegy\Desktop\AssetInspector\build\AssetCore.dir\Release\SHA256.obj
+C:\Users\Mindegy\Desktop\AssetInspector\src\Core\asset\AssetDatabase.cpp;C:\Users\Mindegy\Desktop\AssetInspector\build\AssetCore.dir\Release\AssetDatabase.obj
+C:\Users\Mindegy\Desktop\AssetInspector\src\Core\asset\ModelLoader.cpp;C:\Users\Mindegy\Desktop\AssetInspector\build\AssetCore.dir\Release\ModelLoader.obj
+C:\Users\Mindegy\Desktop\AssetInspector\src\Core\metadata\MetadataManager.cpp;C:\Users\Mindegy\Desktop\AssetInspector\build\AssetCore.dir\Release\MetadataManager.obj
+C:\Users\Mindegy\Desktop\AssetInspector\src\Core\pipeline\HashCalculator.cpp;C:\Users\Mindegy\Desktop\AssetInspector\build\AssetCore.dir\Release\HashCalculator.obj
+C:\Users\Mindegy\Desktop\AssetInspector\src\Core\pipeline\DependencyTracker.cpp;C:\Users\Mindegy\Desktop\AssetInspector\build\AssetCore.dir\Release\DependencyTracker.obj
+C:\Users\Mindegy\Desktop\AssetInspector\src\Core\pipeline\BinaryExporter.cpp;C:\Users\Mindegy\Desktop\AssetInspector\build\AssetCore.dir\Release\BinaryExporter.obj
+C:\Users\Mindegy\Desktop\AssetInspector\src\Core\pipeline\IncrementalBuilder.cpp;C:\Users\Mindegy\Desktop\AssetInspector\build\AssetCore.dir\Release\IncrementalBuilder.obj

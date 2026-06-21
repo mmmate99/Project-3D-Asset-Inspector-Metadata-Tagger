@@ -1,0 +1,214 @@
+<UserControl x:Class="AssetInspector.UI.Views.PropertyGrid"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             mc:Ignorable="d" 
+             d:DesignHeight="600" d:DesignWidth="400">
+    
+    <Grid Background="#1E1E1E">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        
+        <!-- Fejléc -->
+        <Border Grid.Row="0" Background="#2D2D30" BorderBrush="#3E3E3E" BorderThickness="0,0,0,1">
+            <Grid Margin="10">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                
+                <TextBlock Text="Properties" Foreground="#D4D4D4" FontWeight="Bold" FontSize="14" VerticalAlignment="Center"/>
+                
+                <StackPanel Grid.Column="1" Orientation="Horizontal">
+                    <Button Content="💾" Width="30" Height="25" Background="#007ACC" Foreground="White" 
+                            BorderThickness="0" Margin="2" ToolTip="Save metadata"
+                            Command="{Binding SaveMetadataCommand}"/>
+                    <Button Content="📤" Width="30" Height="25" Background="#007ACC" Foreground="White" 
+                            BorderThickness="0" Margin="2" ToolTip="Export asset"
+                            Command="{Binding ExportAssetCommand}"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+        
+        <ScrollViewer Grid.Row="1" Margin="10">
+            <StackPanel>
+                <!-- Nincs kiválasztott asset -->
+                <Border Background="#252526" CornerRadius="5" Padding="20" Margin="0,20,0,0"
+                        Visibility="{Binding SelectedAsset, Converter={StaticResource NullToVisibilityConverter}}">
+                    <StackPanel HorizontalAlignment="Center">
+                        <TextBlock Text="🔍" FontSize="48" Foreground="#666666" HorizontalAlignment="Center"/>
+                        <TextBlock Text="No asset selected" Foreground="#666666" FontSize="16" Margin="0,10,0,0"/>
+                        <TextBlock Text="Select an asset from the browser to edit its properties" 
+                                   Foreground="#555555" FontSize="12" TextWrapping="Wrap" TextAlignment="Center"/>
+                    </StackPanel>
+                </Border>
+                
+                <!-- Asset info -->
+                <Border Background="#252526" CornerRadius="5" Padding="10" Margin="0,0,0,10"
+                        Visibility="{Binding SelectedAsset, Converter={StaticResource NullToInverseVisibilityConverter}}">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="100"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        
+                        <TextBlock Grid.Row="0" Grid.Column="0" Text="Name:" Foreground="#888888" Margin="0,3"/>
+                        <TextBlock Grid.Row="0" Grid.Column="1" Text="{Binding SelectedAsset.FileName}" 
+                                   Foreground="#D4D4D4" Margin="0,3" TextWrapping="Wrap"/>
+                        
+                        <TextBlock Grid.Row="1" Grid.Column="0" Text="Type:" Foreground="#888888" Margin="0,3"/>
+                        <TextBlock Grid.Row="1" Grid.Column="1" Text="{Binding SelectedAsset.Type}" 
+                                   Foreground="#D4D4D4" Margin="0,3"/>
+                        
+                        <TextBlock Grid.Row="2" Grid.Column="0" Text="Hash:" Foreground="#888888" Margin="0,3"/>
+                        <TextBlock Grid.Row="2" Grid.Column="1" Text="{Binding SelectedAsset.FileHash}" 
+                                   Foreground="#888888" FontSize="10" TextWrapping="Wrap" Margin="0,3"/>
+                        
+                        <TextBlock Grid.Row="3" Grid.Column="0" Text="Status:" Foreground="#888888" Margin="0,3"/>
+                        <StackPanel Grid.Row="3" Grid.Column="1" Orientation="Horizontal" Margin="0,3">
+                            <TextBlock Text="✓ Valid" Foreground="#4CAF50" 
+                                       Visibility="{Binding SelectedAsset.IsValid, Converter={StaticResource BoolToVisibilityConverter}}"/>
+                            <TextBlock Text="✗ Invalid" Foreground="#F44336" 
+                                       Visibility="{Binding SelectedAsset.IsValid, Converter={StaticResource InvertBoolConverter}}"/>
+                            <TextBlock Text=" ⚡ Changed" Foreground="#FFD700" Margin="10,0,0,0"
+                                       Visibility="{Binding SelectedAsset.HasChanges, Converter={StaticResource BoolToVisibilityConverter}}"/>
+                        </StackPanel>
+                        
+                        <TextBlock Grid.Row="4" Grid.Column="0" Text="Dependencies:" Foreground="#888888" Margin="0,3"/>
+                        <ItemsControl Grid.Row="4" Grid.Column="1" 
+                                      ItemsSource="{Binding SelectedAsset.Dependencies}" Margin="0,3">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding}" Foreground="#4CAF50" FontSize="11" Margin="0,1"/>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </Grid>
+                </Border>
+                
+                <!-- Metadata editor -->
+                <Border Background="#252526" CornerRadius="5" Padding="10"
+                        Visibility="{Binding SelectedAsset, Converter={StaticResource NullToInverseVisibilityConverter}}">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="120"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        
+                        <TextBlock Grid.Row="0" Grid.Column="0" Text="Collision:" Foreground="#888888" Margin="0,5"/>
+                        <ComboBox Grid.Row="0" Grid.Column="1"
+                                ItemsSource="{Binding DataContext.CollisionTypes, 
+                                                RelativeSource={RelativeSource AncestorType=Window}}"
+                                SelectedItem="{Binding DataContext.SelectedAsset.Metadata.CollisionType,
+                                                RelativeSource={RelativeSource AncestorType=Window}}"
+                                Background="#1E1E1E" Foreground="#D4D4D4" Margin="5,2">
+                            <ComboBox.ItemContainerStyle>
+                                <Style TargetType="ComboBoxItem">
+                                    <Setter Property="Background" Value="#1E1E1E"/>
+                                    <Setter Property="Foreground" Value="#D4D4D4"/>
+                                    <Style.Triggers>
+                                        <Trigger Property="IsHighlighted" Value="True">
+                                            <Setter Property="Background" Value="#094771"/>
+                                        </Trigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </ComboBox.ItemContainerStyle>
+                        </ComboBox>
+
+                        <TextBlock Grid.Row="1" Grid.Column="0" Text="Material:" Foreground="#888888" Margin="0,5"/>
+                        <ComboBox Grid.Row="1" Grid.Column="1"
+                                ItemsSource="{Binding DataContext.MaterialTypes,
+                                                RelativeSource={RelativeSource AncestorType=Window}}"
+                                SelectedItem="{Binding DataContext.SelectedAsset.Metadata.PhysicalMaterial,
+                                                RelativeSource={RelativeSource AncestorType=Window}}"
+                                Background="#1E1E1E" Foreground="#D4D4D4" Margin="5,2">
+                            <ComboBox.ItemContainerStyle>
+                                <Style TargetType="ComboBoxItem">
+                                    <Setter Property="Background" Value="#1E1E1E"/>
+                                    <Setter Property="Foreground" Value="#D4D4D4"/>
+                                    <Style.Triggers>
+                                        <Trigger Property="IsHighlighted" Value="True">
+                                            <Setter Property="Background" Value="#094771"/>
+                                        </Trigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </ComboBox.ItemContainerStyle>
+                        </ComboBox>
+                        
+                        <TextBlock Grid.Row="2" Grid.Column="0" Text="Static:" Foreground="#888888" Margin="0,5"/>
+                        <CheckBox Grid.Row="2" Grid.Column="1" 
+                                  IsChecked="{Binding SelectedAsset.Metadata.IsStatic}" 
+                                  Foreground="#D4D4D4" Margin="5,2" VerticalAlignment="Center"/>
+                        
+                        <TextBlock Grid.Row="3" Grid.Column="0" Text="LOD Level:" Foreground="#888888" Margin="0,5"/>
+                        <StackPanel Grid.Row="3" Grid.Column="1" Orientation="Horizontal" Margin="5,2">
+                            <Slider Width="150" Minimum="0" Maximum="3" 
+                                    Value="{Binding SelectedAsset.Metadata.LodLevel}"
+                                    Foreground="#007ACC" VerticalAlignment="Center"/>
+                            <TextBlock Text="{Binding SelectedAsset.Metadata.LodLevel}" 
+                                       Foreground="#D4D4D4" Margin="10,0,0,0" Width="20"/>
+                        </StackPanel>
+                        
+                        <TextBlock Grid.Row="4" Grid.Column="0" Text="Mass:" Foreground="#888888" Margin="0,5"/>
+                        <TextBox Grid.Row="4" Grid.Column="1" 
+                                 Text="{Binding SelectedAsset.Metadata.Mass}" 
+                                 Background="#1E1E1E" Foreground="#D4D4D4" Margin="5,2"/>
+                        
+                        <TextBlock Grid.Row="5" Grid.Column="0" Text="Friction:" Foreground="#888888" Margin="0,5"/>
+                        <TextBox Grid.Row="5" Grid.Column="1" 
+                                 Text="{Binding SelectedAsset.Metadata.Friction}" 
+                                 Background="#1E1E1E" Foreground="#D4D4D4" Margin="5,2"/>
+                        
+                        <TextBlock Grid.Row="6" Grid.Column="0" Text="Restitution:" Foreground="#888888" Margin="0,5"/>
+                        <TextBox Grid.Row="6" Grid.Column="1" 
+                                 Text="{Binding SelectedAsset.Metadata.Restitution}" 
+                                 Background="#1E1E1E" Foreground="#D4D4D4" Margin="5,2"/>
+                        
+                        <TextBlock Grid.Row="7" Grid.Column="0" Text="Has Collision:" Foreground="#888888" Margin="0,5"/>
+                        <CheckBox Grid.Row="7" Grid.Column="1" 
+                                  IsChecked="{Binding SelectedAsset.Metadata.HasCollision}" 
+                                  Foreground="#D4D4D4" Margin="5,2" VerticalAlignment="Center"/>
+                        
+                        <TextBlock Grid.Row="8" Grid.Column="0" Text="Custom Props:" Foreground="#888888" Margin="0,5"/>
+                        <TextBox Grid.Row="8" Grid.Column="1" 
+                                 Text="{Binding SelectedAsset.Metadata.CustomProperties}" 
+                                 Background="#1E1E1E" Foreground="#D4D4D4" Margin="5,2" 
+                                 Height="80" TextWrapping="Wrap" AcceptsReturn="True"
+                                 VerticalScrollBarVisibility="Auto"/>
+                        
+                        <StackPanel Grid.Row="9" Grid.Column="1" Orientation="Horizontal" Margin="5,10,0,0">
+                            <Button Content="Save Metadata" Command="{Binding SaveMetadataCommand}" 
+                                    Width="120" Height="30" Background="#4CAF50"/>
+                            <Button Content="Export Asset" Command="{Binding ExportAssetCommand}" 
+                                    Width="120" Height="30" Background="#2196F3" Margin="5,0,0,0"/>
+                            <Button Content="Build All" Command="{Binding ExportAllCommand}" 
+                                    Width="100" Height="30" Background="#FF9800" Margin="5,0,0,0"/>
+                        </StackPanel>
+                    </Grid>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</UserControl>

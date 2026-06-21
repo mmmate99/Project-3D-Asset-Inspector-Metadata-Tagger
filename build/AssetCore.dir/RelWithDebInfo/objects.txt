@@ -1,0 +1,9 @@
+C:/Users/Mindegy/Desktop/AssetInspector/build/AssetCore.dir/RelWithDebInfo/Utils.obj
+C:/Users/Mindegy/Desktop/AssetInspector/build/AssetCore.dir/RelWithDebInfo/SHA256.obj
+C:/Users/Mindegy/Desktop/AssetInspector/build/AssetCore.dir/RelWithDebInfo/AssetDatabase.obj
+C:/Users/Mindegy/Desktop/AssetInspector/build/AssetCore.dir/RelWithDebInfo/ModelLoader.obj
+C:/Users/Mindegy/Desktop/AssetInspector/build/AssetCore.dir/RelWithDebInfo/MetadataManager.obj
+C:/Users/Mindegy/Desktop/AssetInspector/build/AssetCore.dir/RelWithDebInfo/HashCalculator.obj
+C:/Users/Mindegy/Desktop/AssetInspector/build/AssetCore.dir/RelWithDebInfo/DependencyTracker.obj
+C:/Users/Mindegy/Desktop/AssetInspector/build/AssetCore.dir/RelWithDebInfo/BinaryExporter.obj
+C:/Users/Mindegy/Desktop/AssetInspector/build/AssetCore.dir/RelWithDebInfo/IncrementalBuilder.obj

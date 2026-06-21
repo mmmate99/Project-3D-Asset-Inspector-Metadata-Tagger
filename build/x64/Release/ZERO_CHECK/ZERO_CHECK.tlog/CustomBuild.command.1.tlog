@@ -1,0 +1,10 @@
+^C:\USERS\MINDEGY\DESKTOP\ASSETINSPECTOR\BUILD\CMAKEFILES\8B76224D5A7E4E553666B14CF5217BB6\GENERATE.STAMP.RULE
+setlocal
+"C:\Program Files\CMake\bin\cmake.exe" -SC:/Users/Mindegy/Desktop/AssetInspector -BC:/Users/Mindegy/Desktop/AssetInspector/build --check-stamp-list CMakeFiles/generate.stamp.list --vs-solution-file C:/Users/Mindegy/Desktop/AssetInspector/build/AssetInspectorCore.sln
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd
